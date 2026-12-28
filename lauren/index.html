@@ -58,19 +58,32 @@
           <p>When she isn’t performing, Lauren enjoys coffee shop hopping, writing creative essays, and finding her way behind the table (she can’t stay away completely).</p>
         </div>
       </div>
-      <div class="about-collage">
-        <img src="./media/images/portrait-lavender-600.webp"
-          srcset="./media/images/portrait-lavender-360.webp 360w, ./media/images/portrait-lavender-600.webp 600w, ./media/images/portrait-lavender-900.webp 900w"
-          sizes="(max-width: 680px) 45vw, 34vw" width="600" height="900"
-          alt="Lauren Manna in a raspberry top against a lavender backdrop" loading="lazy" decoding="async">
-        <img src="./media/images/portrait-navy-600.webp"
-          srcset="./media/images/portrait-navy-360.webp 360w, ./media/images/portrait-navy-600.webp 600w, ./media/images/portrait-navy-900.webp 900w"
-          sizes="(max-width: 680px) 45vw, 34vw" width="600" height="900"
-          alt="Lauren Manna in a navy top against a dark green backdrop" loading="lazy" decoding="async">
-        <img src="./media/images/portrait-black-knit-600.webp"
-          srcset="./media/images/portrait-black-knit-360.webp 360w, ./media/images/portrait-black-knit-600.webp 600w, ./media/images/portrait-black-knit-900.webp 900w"
-          sizes="(max-width: 680px) 45vw, 34vw" width="600" height="900"
-          alt="Lauren Manna in a black knit top against a green backdrop" loading="lazy" decoding="async">
+      <div class="portrait-stack" aria-label="Lauren’s portraits" role="group">
+        <div class="stack-pile">
+          <button class="stack-card" type="button" data-slot="0" data-label="Blue headshot" aria-label="Next portrait">
+            <img src="./media/images/portrait-navy-600.webp"
+              srcset="./media/images/portrait-navy-360.webp 360w, ./media/images/portrait-navy-600.webp 600w, ./media/images/portrait-navy-900.webp 900w"
+              sizes="(max-width: 680px) 75vw, 32vw" width="600" height="900"
+              alt="Lauren Manna in a navy top against a dark green backdrop" loading="lazy" decoding="async" draggable="false">
+          </button>
+          <button class="stack-card" type="button" data-slot="1" data-label="Black knit portrait" aria-label="Show black knit portrait" tabindex="-1">
+            <img src="./media/images/portrait-black-knit-600.webp"
+              srcset="./media/images/portrait-black-knit-360.webp 360w, ./media/images/portrait-black-knit-600.webp 600w, ./media/images/portrait-black-knit-900.webp 900w"
+              sizes="(max-width: 680px) 75vw, 32vw" width="600" height="900"
+              alt="Lauren Manna in a black knit top against a green backdrop" loading="lazy" decoding="async" draggable="false">
+          </button>
+          <button class="stack-card" type="button" data-slot="2" data-label="Red top portrait" aria-label="Show red top portrait" tabindex="-1">
+            <img src="./media/images/portrait-lavender-600.webp"
+              srcset="./media/images/portrait-lavender-360.webp 360w, ./media/images/portrait-lavender-600.webp 600w, ./media/images/portrait-lavender-900.webp 900w"
+              sizes="(max-width: 680px) 75vw, 32vw" width="600" height="900"
+              alt="Lauren Manna in a raspberry top against a lavender backdrop" loading="lazy" decoding="async" draggable="false">
+          </button>
+        </div>
+        <div class="stack-controls">
+          <button type="button" class="stack-previous" aria-label="Previous portrait">Previous</button>
+          <span class="stack-position" aria-live="polite" aria-atomic="true">1 of 3</span>
+          <button type="button" class="stack-next" aria-label="Next portrait">Next</button>
+        </div>
       </div>
     </section>
 

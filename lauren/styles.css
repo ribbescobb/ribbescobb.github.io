@@ -165,28 +165,78 @@ section[id] { scroll-margin-top: 1.5rem; }
   object-position: 50% 25%;
 }
 
-.about { padding-top: clamp(4.5rem, 6.4vw, 7.25rem); }
-.about-copy {
+.about {
   display: grid;
-  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
-  gap: clamp(2.5rem, 6.25vw, 7rem);
-  align-items: start;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+  padding-top: clamp(4.5rem, 6.4vw, 7.25rem);
 }
 .about .eyebrow, .materials .eyebrow { color: var(--raspberry); }
 .about h2, .materials h2, .contact h2 { margin-top: .34em; }
-.bio { max-width: 65ch; }
+.bio { max-width: 62ch; margin-top: clamp(1.35rem, 2.5vw, 2.5rem); }
 .bio p + p { margin-top: 1rem; }
-.about-collage {
-  display: grid;
-  grid-template-columns: minmax(0, .93fr) minmax(0, 1.14fr) minmax(0, .93fr);
-  align-items: start;
-  gap: clamp(.7rem, 2vw, 2rem);
-  max-width: 69rem;
-  margin: clamp(2.25rem, 5vw, 5rem) auto 0;
+
+.portrait-stack {
+  width: min(100%, 31rem);
+  justify-self: center;
 }
-.about-collage img { aspect-ratio: 2 / 3; object-fit: cover; }
-.about-collage img:first-child { margin-top: clamp(1rem, 4vw, 3.5rem); }
-.about-collage img:last-child { margin-top: clamp(.5rem, 2.1vw, 1.9rem); }
+.stack-pile {
+  position: relative;
+  aspect-ratio: 1 / 1.24;
+  touch-action: pan-y;
+  user-select: none;
+}
+.stack-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 76%;
+  padding: clamp(.28rem, .75vw, .6rem);
+  border: 1px solid #e0d5c9;
+  border-radius: 0;
+  background: #fffaf5;
+  box-shadow: 0 4px 10px rgb(39 22 25 / .14);
+  cursor: grab;
+  transition: transform .27s ease, box-shadow .27s ease;
+}
+.stack-card:active { cursor: grabbing; }
+.stack-card img { display: block; aspect-ratio: 2 / 3; object-fit: cover; pointer-events: none; }
+.stack-card[data-slot="0"] {
+  z-index: 3;
+  transform: translate(-50%, -50%) rotate(-1.5deg);
+  box-shadow: 0 7px 21px rgb(39 22 25 / .19);
+}
+.stack-card[data-slot="1"] {
+  z-index: 2;
+  transform: translate(-39%, -53%) rotate(7deg);
+}
+.stack-card[data-slot="2"] {
+  z-index: 1;
+  transform: translate(-62%, -46%) rotate(-8deg);
+}
+.stack-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  font-size: .875rem;
+  margin-top: .35rem;
+}
+.stack-controls button {
+  border: 0;
+  padding: .6rem .5rem;
+  background: transparent;
+  color: var(--raspberry);
+  font: inherit;
+  font-weight: 750;
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-underline-offset: .28em;
+  cursor: pointer;
+}
+.stack-controls button:hover { color: var(--ink); }
+.stack-position { min-width: 3.5rem; text-align: center; font-variant-numeric: tabular-nums; }
 
 .gallery-page { padding-block: clamp(3.5rem, 7vw, 6rem) var(--section-space); }
 .gallery-heading { margin-bottom: clamp(2rem, 4vw, 4rem); }
@@ -350,7 +400,7 @@ body:has(.lightbox[open]) { overflow: hidden; }
 @media (max-width: 900px) {
   .masthead { padding-inline: var(--gutter); }
   .hero-content { min-height: 35rem; }
-  .about-copy { gap: clamp(1.5rem, 4vw, 3rem); }
+  .about { gap: clamp(1.5rem, 4vw, 3rem); }
   .gallery-grid { columns: 2; }
   .downloads { grid-template-columns: 1fr; }
 }
@@ -372,10 +422,9 @@ body:has(.lightbox[open]) { overflow: hidden; }
   .hero h1 { font-size: clamp(3.7rem, 15.5vw, 7.1rem); margin-block: 1rem .75rem; line-height: .84; }
   .hero h1 span { display: inline; margin: 0; }
   .hero-actions { margin-top: 1.35rem; gap: .75rem 1.15rem; }
-  .about-copy { grid-template-columns: 1fr; gap: 1.35rem; }
-  .about-collage { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
-  .about-collage img:first-child { margin-top: 1rem; }
-  .about-collage img:last-child { grid-column: 1 / -1; width: 53%; justify-self: center; margin-top: -1.6rem; }
+  .about { grid-template-columns: 1fr; gap: 2rem; }
+  .portrait-stack { width: min(100%, 27rem); }
+  .stack-card { width: 73%; }
   .gallery-grid { column-gap: .85rem; }
   .gallery-grid figure { margin-bottom: 1.15rem; }
   .gallery-grid .photo-zoom { inset: auto .4rem .4rem auto; }
@@ -389,4 +438,5 @@ body:has(.lightbox[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .stack-card { transition: none; }
 }

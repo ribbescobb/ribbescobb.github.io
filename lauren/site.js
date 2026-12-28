@@ -44,3 +44,65 @@ for (const preview of document.querySelectorAll('.video-preview')) {
     player.focus();
   });
 }
+
+const portraitStack = document.querySelector('.portrait-stack');
+
+if (portraitStack) {
+  const pile = portraitStack.querySelector('.stack-pile');
+  const cards = [...pile.querySelectorAll('.stack-card')];
+  const position = portraitStack.querySelector('.stack-position');
+  let active = 0;
+  let pointerStart;
+  let swiped = false;
+
+  function showPortrait(index) {
+    const focusedCard = cards.includes(document.activeElement);
+    active = (index + cards.length) % cards.length;
+    cards.forEach((card, i) => {
+      const slot = (i - active + cards.length) % cards.length;
+      card.dataset.slot = slot;
+      card.tabIndex = slot === 0 ? 0 : -1;
+      card.setAttribute('aria-label', slot === 0
+        ? 'Next portrait, currently ' + card.dataset.label.toLowerCase()
+        : 'Show ' + card.dataset.label.toLowerCase());
+    });
+    position.textContent = (active + 1) + ' of ' + cards.length;
+    if (focusedCard) cards[active].focus({ preventScroll: true });
+  }
+
+  portraitStack.querySelector('.stack-next').addEventListener('click', () => showPortrait(active + 1));
+  portraitStack.querySelector('.stack-previous').addEventListener('click', () => showPortrait(active - 1));
+
+  pile.addEventListener('click', (event) => {
+    if (swiped && event.detail !== 0) return;
+    const card = event.target.closest('.stack-card');
+    if (!card) return;
+    const index = cards.indexOf(card);
+    showPortrait(index === active ? active + 1 : index);
+  });
+
+  pile.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      showPortrait(active + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+
+  pile.addEventListener('pointerdown', (event) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    pointerStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    swiped = false;
+  });
+
+  pile.addEventListener('pointerup', (event) => {
+    if (!pointerStart || event.pointerId !== pointerStart.id) return;
+    const x = event.clientX - pointerStart.x;
+    const y = event.clientY - pointerStart.y;
+    pointerStart = undefined;
+    if (Math.abs(x) < 45 || Math.abs(x) < Math.abs(y) * 1.25) return;
+    swiped = true;
+    showPortrait(active + (x < 0 ? 1 : -1));
+  });
+
+  pile.addEventListener('pointercancel', () => { pointerStart = undefined; });
+}
