@@ -19,6 +19,7 @@
     <nav aria-label="Main navigation">
       <a href="#about">About</a>
       <a href="#work">Work</a>
+      <a href="./gallery/">Gallery</a>
       <a href="#watch">Reels</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -47,20 +48,30 @@
 
     <section class="about section-space wrap" id="about" aria-labelledby="about-title">
       <div class="about-copy">
-        <p class="eyebrow">About</p>
-        <h2 id="about-title">Hello there!</h2>
+        <div class="about-heading">
+          <p class="eyebrow">About</p>
+          <h2 id="about-title">Hello there!</h2>
+        </div>
         <div class="bio">
           <p>Lauren Manna (She/Her) is an actress based in New York City. Originally from Minnesota, Lauren is a recent graduate of Boston Conservatory at Berklee, where she is earned her BFA in Musical Theatre. Although her heart (and education!)&nbsp; belongs to the stage, she is also a skilled public speaker, director, and aspiring comedian- if you’re reading this, Lorne Michaels, call me.</p>
           <p>Recently, Lauren was in Reagle Music Theatre’s “Beautiful”, as Marilyn Wald, and Moonbox’s Legally Blonde as the female swing, for which she covered eight tracks, and performed twice during the show’s month-long run. She also directed her first full length play, “I’m Gonna Marry You Tobey Maguire”, in the Boston Conservatory’s Zack Box.</p>
           <p>When she isn’t performing, Lauren enjoys coffee shop hopping, writing creative essays, and finding her way behind the table (she can’t stay away completely).</p>
         </div>
       </div>
-      <figure class="about-photo">
-        <img src="./media/images/theatre-portrait-768.webp"
-          srcset="./media/images/theatre-portrait-480.webp 480w, ./media/images/theatre-portrait-768.webp 768w, ./media/images/theatre-portrait-1200.webp 1200w"
-          sizes="(max-width: 680px) 90vw, 40vw" width="768" height="512"
-          loading="lazy" decoding="async" alt="Lauren looking back from a row of burgundy theatre seats">
-      </figure>
+      <div class="about-collage">
+        <img src="./media/images/portrait-lavender-600.webp"
+          srcset="./media/images/portrait-lavender-360.webp 360w, ./media/images/portrait-lavender-600.webp 600w, ./media/images/portrait-lavender-900.webp 900w"
+          sizes="(max-width: 680px) 45vw, 34vw" width="600" height="900"
+          alt="Lauren Manna in a raspberry top against a lavender backdrop" loading="lazy" decoding="async">
+        <img src="./media/images/portrait-navy-600.webp"
+          srcset="./media/images/portrait-navy-360.webp 360w, ./media/images/portrait-navy-600.webp 600w, ./media/images/portrait-navy-900.webp 900w"
+          sizes="(max-width: 680px) 45vw, 34vw" width="600" height="900"
+          alt="Lauren Manna in a navy top against a dark green backdrop" loading="lazy" decoding="async">
+        <img src="./media/images/portrait-black-knit-600.webp"
+          srcset="./media/images/portrait-black-knit-360.webp 360w, ./media/images/portrait-black-knit-600.webp 600w, ./media/images/portrait-black-knit-900.webp 900w"
+          sizes="(max-width: 680px) 45vw, 34vw" width="600" height="900"
+          alt="Lauren Manna in a black knit top against a green backdrop" loading="lazy" decoding="async">
+      </div>
     </section>
 
     <section class="work section-space" id="work" aria-labelledby="work-title">

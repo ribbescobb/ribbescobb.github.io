@@ -13,7 +13,8 @@ if (typeof lightbox.showModal === 'function') {
       activePhotoLink = link;
       enlargedPhoto.src = link.href;
       enlargedPhoto.alt = link.querySelector('img').alt;
-      caption.textContent = link.closest('figure').querySelector('h3').textContent;
+      const photoCaption = link.closest('figure').querySelector('figcaption');
+      caption.textContent = photoCaption.querySelector('h3')?.textContent || photoCaption.textContent;
       lightbox.showModal();
     });
   }
