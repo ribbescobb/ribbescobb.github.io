@@ -14,7 +14,7 @@ if (typeof lightbox.showModal === 'function') {
       enlargedPhoto.src = link.href;
       enlargedPhoto.alt = link.querySelector('img').alt;
       const photoCaption = link.closest('figure').querySelector('figcaption');
-      caption.textContent = photoCaption.querySelector('h3')?.textContent || photoCaption.textContent;
+      if (caption) caption.textContent = photoCaption?.querySelector('h3')?.textContent || photoCaption?.textContent || '';
       lightbox.showModal();
     });
   }

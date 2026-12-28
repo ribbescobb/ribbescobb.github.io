@@ -254,7 +254,6 @@ section[id] { scroll-margin-top: 1.5rem; }
 }
 .gallery-grid .work-image { background: #d8c7c1; }
 .gallery-grid img { height: auto; }
-.gallery-grid figcaption { margin-top: .65rem; font-size: .875rem; font-weight: 650; }
 .gallery-grid .photo-zoom { width: 2.5rem; height: 2.5rem; }
 
 .work {
