@@ -270,7 +270,7 @@ section[id] { scroll-margin-top: 1.5rem; }
 .work-gallery figure + figure { margin-top: clamp(1rem, 5.5vw, 5.5rem); }
 .work-image { position: relative; display: block; background: #3c2a34; }
 .work-gallery figure:first-child img { aspect-ratio: 3 / 2; object-fit: cover; }
-.work-gallery figure:nth-child(2) img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 33%; }
+.work-gallery figure:nth-child(2) img { aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 50%; }
 .photo-zoom {
   position: absolute;
   inset: auto .75rem .75rem auto;
