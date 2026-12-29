@@ -18,12 +18,12 @@
     <a class="wordmark" href="../">Lauren Manna</a>
     <nav aria-label="Main navigation">
       <a href="../#about">About</a>
-      <a href="../#work">Work</a>
-      <a href="./" aria-current="page">Gallery</a>
+      <a href="../#materials">Headshot / Résumé</a>
       <a href="../#watch">Reels</a>
+      <a href="../#work">Highlighted Work</a>
+      <a href="./" aria-current="page">Gallery</a>
       <a href="../#contact">Contact</a>
     </nav>
-    <a class="masthead-resume" href="../#materials">Résumé &amp; headshot</a>
   </header>
 
   <main class="gallery-page" id="main" tabindex="-1">
@@ -232,6 +232,19 @@
           </a>
         </figure>
       </div>
+      <section class="gallery-encore" id="encore" aria-labelledby="encore-title">
+        <a class="encore-preview" href="../media/videos/ordinary-days-curtain-call.mp4" aria-label="Play the Ordinary Days curtain call (27 seconds)">
+          <img src="../media/images/encore-poster-720.webp"
+            srcset="../media/images/encore-poster-480.webp 480w, ../media/images/encore-poster-720.webp 720w"
+            sizes="(max-width: 680px) 80vw, 272px" width="720" height="405" loading="lazy" decoding="async" alt="The Ordinary Days cast sharing a moment together at curtain call">
+          <span class="play" aria-hidden="true"></span>
+        </a>
+        <div>
+          <h2 id="encore-title">A little encore</h2>
+          <p><em>Ordinary Days</em> · Curtain call</p>
+          <p class="encore-duration">27 seconds</p>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -248,6 +261,13 @@
       <figure>
         <img alt="">
       </figure>
+    </div>
+  </dialog>
+  <dialog class="encore-dialog" aria-labelledby="encore-video-title">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" aria-label="Close video" autofocus>Close</button>
+      <h2 id="encore-video-title">Ordinary Days · Curtain call</h2>
+      <video controls playsinline preload="none" poster="../media/images/encore-poster-720.webp"></video>
     </div>
   </dialog>
 </body>

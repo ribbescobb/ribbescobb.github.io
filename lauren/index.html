@@ -18,12 +18,12 @@
     <a class="wordmark" href="#top">Lauren Manna</a>
     <nav aria-label="Main navigation">
       <a href="#about">About</a>
-      <a href="#work">Work</a>
-      <a href="./gallery/">Gallery</a>
+      <a href="#materials">Headshot / Résumé</a>
       <a href="#watch">Reels</a>
+      <a href="#work">Highlighted Work</a>
+      <a href="./gallery/">Gallery</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="masthead-resume" href="#materials">Résumé &amp; headshot</a>
   </header>
 
   <main id="main" tabindex="-1">
@@ -40,7 +40,7 @@
       <div class="hero-photo">
         <img src="./media/images/seated-window-portrait-1100.webp"
           srcset="./media/images/seated-window-portrait-480.webp 480w, ./media/images/seated-window-portrait-768.webp 768w, ./media/images/seated-window-portrait-1100.webp 1100w, ./media/images/seated-window-portrait-1500.webp 1500w"
-          sizes="(max-width: 680px) 100vw, 49vw"
+          sizes="(max-width: 680px) 100vw, min(43vw, 640px)"
           width="1100" height="1649" fetchpriority="high"
           alt="Lauren Manna seated in a beige sweater and jeans in warm window light">
       </div>
@@ -87,36 +87,20 @@
       </div>
     </section>
 
-    <section class="work section-space" id="work" aria-labelledby="work-title">
-      <div class="wrap">
-        <h2 id="work-title">Highlighted work</h2>
-        <div class="work-gallery">
-          <figure>
-            <a class="work-image" href="./media/images/tobey-maguire-1800.webp" aria-label="Enlarge photo from I’m Gonna Marry You Tobey Maguire">
-              <img src="./media/images/tobey-maguire-768.webp"
-                srcset="./media/images/tobey-maguire-480.webp 480w, ./media/images/tobey-maguire-768.webp 768w, ./media/images/tobey-maguire-1200.webp 1200w"
-                sizes="(max-width: 680px) 90vw, (max-width: 1400px) 58vw, 820px" width="768" height="512"
-                loading="lazy" decoding="async" alt="A performer sits cross-legged on a bed in front of a wall covered in photographs">
-              <span class="photo-zoom" aria-hidden="true">+</span>
+    <section class="materials" id="materials" aria-labelledby="materials-title">
+      <div class="materials-inner wrap">
+        <img class="headshot-preview" src="./media/images/headshot-360.webp"
+          srcset="./media/images/headshot-360.webp 360w, ./media/images/headshot-600.webp 600w"
+          sizes="(max-width: 680px) 42vw, 222px" width="360" height="540" loading="lazy" decoding="async"
+          alt="Lauren’s casting headshot against a deep green backdrop">
+        <div>
+          <p class="eyebrow">Casting materials</p>
+          <h2 id="materials-title">Résumé &amp; headshot</h2>
+          <div class="downloads">
+            <a href="./media/downloads/lauren-manna-resume-and-headshot.pdf" download>
+              <span>Download résumé &amp; headshot</span><small>PDF · 16 MB</small>
             </a>
-            <figcaption>
-              <h3>I’m Gonna Marry You Tobey Maguire</h3>
-              <p>Director · Boston Conservatory at Berklee</p>
-            </figcaption>
-          </figure>
-          <figure>
-            <a class="work-image" href="./media/images/gallery-bsnl-stage-presentation-1500.webp" aria-label="Enlarge photo from (BS)NL">
-              <img src="./media/images/gallery-bsnl-stage-presentation-900.webp"
-                srcset="./media/images/gallery-bsnl-stage-presentation-480.webp 480w, ./media/images/gallery-bsnl-stage-presentation-900.webp 900w, ./media/images/gallery-bsnl-stage-presentation-1500.webp 1500w"
-                sizes="(max-width: 680px) 80vw, (max-width: 1400px) 29vw, 430px" width="900" height="1200"
-                loading="lazy" decoding="async" alt="Lauren standing onstage in front of the (BS)NL projection">
-              <span class="photo-zoom" aria-hidden="true">+</span>
-            </a>
-            <figcaption>
-              <h3>(BS)NL</h3>
-              <p>Founder and Director - Boston Conservatory at Berklee</p>
-            </figcaption>
-          </figure>
+          </div>
         </div>
       </div>
     </section>
@@ -157,22 +141,43 @@
       </div>
     </section>
 
-    <section class="materials" id="materials" aria-labelledby="materials-title">
-      <div class="materials-inner wrap">
-        <img class="headshot-preview" src="./media/images/headshot-360.webp"
-          srcset="./media/images/headshot-360.webp 360w, ./media/images/headshot-600.webp 600w"
-          sizes="(max-width: 680px) 42vw, 222px" width="360" height="540" loading="lazy" decoding="async"
-          alt="Lauren’s casting headshot against a deep green backdrop">
-        <div>
-          <p class="eyebrow">Casting materials</p>
-          <h2 id="materials-title">Résumé &amp; headshot</h2>
-          <div class="downloads">
-            <a href="./media/downloads/lauren-manna-resume-and-headshot.pdf" download>
-              <span>Download résumé &amp; headshot</span><small>PDF · 16 MB</small>
+    <section class="work section-space" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <h2 id="work-title">Highlighted work</h2>
+        <div class="work-gallery">
+          <figure>
+            <a class="work-image" href="./media/images/tobey-maguire-1800.webp" aria-label="Enlarge photo from I’m Gonna Marry You Tobey Maguire">
+              <img src="./media/images/tobey-maguire-768.webp"
+                srcset="./media/images/tobey-maguire-480.webp 480w, ./media/images/tobey-maguire-768.webp 768w, ./media/images/tobey-maguire-1200.webp 1200w"
+                sizes="(max-width: 680px) 90vw, (max-width: 1400px) 58vw, 820px" width="768" height="512"
+                loading="lazy" decoding="async" alt="A performer sits cross-legged on a bed in front of a wall covered in photographs">
+              <span class="photo-zoom" aria-hidden="true">+</span>
             </a>
-          </div>
+            <figcaption>
+              <h3>I’m Gonna Marry You Tobey Maguire</h3>
+              <p>Director · Boston Conservatory at Berklee</p>
+            </figcaption>
+          </figure>
+          <figure>
+            <a class="work-image" href="./media/images/gallery-bsnl-stage-presentation-1500.webp" aria-label="Enlarge photo from (BS)NL">
+              <img src="./media/images/gallery-bsnl-stage-presentation-900.webp"
+                srcset="./media/images/gallery-bsnl-stage-presentation-480.webp 480w, ./media/images/gallery-bsnl-stage-presentation-900.webp 900w, ./media/images/gallery-bsnl-stage-presentation-1500.webp 1500w"
+                sizes="(max-width: 680px) 80vw, (max-width: 1400px) 29vw, 430px" width="900" height="1200"
+                loading="lazy" decoding="async" alt="Lauren standing onstage in front of the (BS)NL projection">
+              <span class="photo-zoom" aria-hidden="true">+</span>
+            </a>
+            <figcaption>
+              <h3>(BS)NL</h3>
+              <p>Founder and Director - Boston Conservatory at Berklee</p>
+            </figcaption>
+          </figure>
         </div>
       </div>
+    </section>
+
+    <section class="gallery-callout section-space wrap" id="gallery" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Gallery</h2>
+      <a class="gallery-link" href="./gallery/">Explore the gallery <span aria-hidden="true">→</span></a>
     </section>
 
     <section class="contact section-space" id="contact" aria-labelledby="contact-title">

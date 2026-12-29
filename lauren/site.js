@@ -45,6 +45,32 @@ for (const preview of document.querySelectorAll('.video-preview')) {
   });
 }
 
+const encorePreview = document.querySelector('.encore-preview');
+const encoreDialog = document.querySelector('.encore-dialog');
+
+if (encorePreview && typeof encoreDialog?.showModal === 'function') {
+  const video = encoreDialog.querySelector('video');
+
+  encorePreview.addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    video.src = encorePreview.href;
+    encoreDialog.showModal();
+    video.play().catch(() => {});
+  });
+
+  encoreDialog.querySelector('button').addEventListener('click', () => encoreDialog.close());
+  encoreDialog.addEventListener('click', (event) => {
+    if (event.target === encoreDialog) encoreDialog.close();
+  });
+  encoreDialog.addEventListener('close', () => {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    encorePreview.focus({ preventScroll: true });
+  });
+}
+
 const portraitStack = document.querySelector('.portrait-stack');
 
 if (portraitStack) {
