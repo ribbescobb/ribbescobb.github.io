@@ -249,9 +249,34 @@ section[id] { scroll-margin-top: 1.5rem; }
 .gallery-grid .work-image { background: #d8c7c1; }
 .gallery-grid img { height: auto; }
 .gallery-grid .photo-zoom { width: 2.5rem; height: 2.5rem; }
-.gallery-callout { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
-.gallery-link { color: var(--raspberry); font-weight: 750; font-size: 1.1rem; }
+.gallery-callout { padding-block: clamp(3.5rem, 6vw, 6rem); }
+.gallery-teaser {
+  display: grid;
+  grid-template-columns: minmax(0, .75fr) minmax(0, 1.5fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  color: var(--ink);
+  text-decoration: none;
+}
+.gallery-link { display: inline-block; margin-top: 1rem; color: var(--raspberry); font-weight: 750; font-size: 1.1rem; text-decoration: underline; text-underline-offset: .25em; }
 .gallery-link span { margin-left: .45em; }
+.gallery-teaser:hover .gallery-link { color: var(--ink); }
+.gallery-prints {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  width: min(100%, 46rem);
+  justify-self: end;
+  padding: 1rem .5rem;
+}
+.gallery-prints img {
+  position: relative;
+  border: clamp(4px, .6vw, 9px) solid #fff9f1;
+  box-shadow: 0 3px 9px rgb(39 22 25 / .2);
+}
+.gallery-prints img:nth-child(1) { transform: rotate(-7deg) translateY(-.25rem); }
+.gallery-prints img:nth-child(2) { transform: rotate(5deg) translateY(.7rem); z-index: 1; }
+.gallery-prints img:nth-child(3) { transform: rotate(-5deg) translateY(-.35rem); }
 .gallery-encore {
   display: grid;
   grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
@@ -438,6 +463,8 @@ body:has(.lightbox[open], .encore-dialog[open]) { overflow: hidden; }
   .gallery-grid { column-gap: .85rem; }
   .gallery-grid figure { margin-bottom: 1.15rem; }
   .gallery-grid .photo-zoom { inset: auto .4rem .4rem auto; }
+  .gallery-teaser { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .gallery-prints { width: min(100%, 32rem); justify-self: start; }
   .gallery-encore { grid-template-columns: 1fr; width: min(100%, 22rem); gap: 1rem; }
   .work-gallery, .reel-grid { grid-template-columns: 1fr; gap: 2.25rem; }
   .work-gallery figure + figure { width: min(82%, 25rem); margin: .35rem 0 0 auto; }

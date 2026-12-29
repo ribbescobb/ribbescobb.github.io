@@ -8,9 +8,9 @@
   <meta name="theme-color" content="#f8f1e9">
   <title>Lauren Manna — Performer &amp; Creative</title>
   <link rel="icon" href="./media/monogram.png" type="image/png">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=gallery-prints">
   <link rel="preload" href="./media/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="./site.js" defer></script>
+  <script src="./site.js?v=encore" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -176,8 +176,20 @@
     </section>
 
     <section class="gallery-callout section-space wrap" id="gallery" aria-labelledby="gallery-title">
-      <h2 id="gallery-title">Gallery</h2>
-      <a class="gallery-link" href="./gallery/">Explore the gallery <span aria-hidden="true">→</span></a>
+      <a class="gallery-teaser" href="./gallery/" aria-label="Explore the gallery">
+        <div>
+          <h2 id="gallery-title">Gallery</h2>
+          <span class="gallery-link">Explore the gallery <span aria-hidden="true">→</span></span>
+        </div>
+        <div class="gallery-prints">
+          <img src="./media/images/gallery-pink-cheer-costume-pose-480.webp" width="480" height="360"
+            alt="Lauren posing in a pink cheer costume" loading="lazy" decoding="async">
+          <img src="./media/images/gallery-company-marta-stage-spotlight-480.webp" width="480" height="320"
+            alt="Lauren as Marta on the Company stage" loading="lazy" decoding="async">
+          <img src="./media/images/gallery-performer-under-stage-lights-480.webp" width="480" height="320"
+            alt="Lauren facing the theatre under warm stage lights" loading="lazy" decoding="async">
+        </div>
+      </a>
     </section>
 
     <section class="contact section-space" id="contact" aria-labelledby="contact-title">
